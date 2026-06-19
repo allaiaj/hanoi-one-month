@@ -1,0 +1,17 @@
+{
+  "title": "Hanoi",
+  "tagline": "One month. He works the weekdays, we take the weekends.",
+  "dates": {
+    "checkIn": "2026-06-25",
+    "checkOut": "2026-07-09",
+    "adults": 2,
+    "departLabel": "Thu 25 June 2026",
+    "monthLabel": "25 Jun – 25 Jul 2026"
+  },
+  "facts": [
+    { "label": "Arrive", "value": "Thu 25 Jun 2026", "note": "DPS 17:25 → HAN 21:35" },
+    { "label": "Base", "value": "Swan Lake, Ecopark", "note": "Văn Giang, ~13km SE of central Hanoi" },
+    { "label": "Stay", "value": "2 weeks firm", "note": "+ option to extend 2 more" },
+    { "label": "Rhythm", "value": "Weekdays he works", "note": "Weekends we explore" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "intro": "Steak in, food delivered. Cook the good cuts at home; let the apps handle the rest.",
+  "groups": [
+    {
+      "title": "Beef · cook at home",
+      "items": [
+        { "name": "WinMart / MEATDeli", "detail": "In-township, local cuts", "price": "~250–400k₫/kg", "url": "https://www.google.com/maps/search/MEATDeli+WinMart+Ecopark+Hanoi" },
+        { "name": "Annam Gourmet", "detail": "Imported ribeye", "price": "~700k–1m₫/kg", "url": "https://www.google.com/maps/search/Annam+Gourmet+Hanoi" },
+        { "name": "Classic Deli / Nam An", "detail": "Deli cuts + charcuterie", "price": "Deli pricing", "url": "https://www.google.com/maps/search/Classic+Deli+Nam+An+Hanoi" }
+      ]
+    },
+    {
+      "title": "Delivery apps",
+      "items": [
+        { "name": "GrabFood", "detail": "Restaurants", "price": "", "url": "https://food.grab.com/vn/en/" },
+        { "name": "ShopeeFood", "detail": "Restaurants + cheap eats", "price": "", "url": "https://shopeefood.vn" },
+        { "name": "GrabMart", "detail": "Groceries", "price": "", "url": "https://www.grab.com/vn/en/mart/" },
+        { "name": "Chopp", "detail": "Premium grocery", "price": "", "url": "https://chopp.vn" }
+      ]
+    }
+  ],
+  "footnote": "Note: Baemin has left Vietnam — don't bother downloading it."
+}

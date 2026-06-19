@@ -1,0 +1,55 @@
+---
+import shopping from "../data/shopping.json";
+---
+
+<section class="section section--sand" id="shopping">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">09 · Shopping</p>
+      <h2>Malls &amp; <span class="italic">silk.</span></h2>
+      <p class="lede">{shopping.intro}</p>
+    </div>
+
+    <div class="shop__grid">
+      {shopping.groups.map((g, i) => (
+        <article class="shop card" data-reveal data-delay={i + 1}>
+          <h3 class="shop__title">{g.title}</h3>
+          <ul class="shop__list">
+            {g.items.map((it) => (
+              <li class="shop__row">
+                <a class="link-out" href={it.url} target="_blank" rel="noopener">{it.name} <span aria-hidden="true">↗</span></a>
+                <span class="shop__detail mono">{it.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .shop__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .shop { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .shop__title { font-size: var(--step-2); margin-bottom: 1.25rem; }
+  .shop__list { display: flex; flex-direction: column; }
+  .shop__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .shop__row .link-out { font-size: var(--step-0); }
+  .shop__row [aria-hidden] { font-size: 0.8em; opacity: 0.6; }
+  .shop__detail { font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+  @media (max-width: 860px) {
+    .shop__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hanoi-one-month.pages.dev/sitemap.xml

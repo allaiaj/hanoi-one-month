@@ -1,0 +1,27 @@
+{
+  "intro": "Two people, one month, in euros. Living costs plus the big rocks.",
+  "currency": "€",
+  "living": {
+    "title": "Living costs",
+    "rows": [
+      { "label": "Food", "amount": 680 },
+      { "label": "Wellness", "amount": 280 },
+      { "label": "Weekends", "amount": 350 },
+      { "label": "Transport", "amount": 130 },
+      { "label": "Shopping / misc", "amount": 150 }
+    ],
+    "subtotal": 1590
+  },
+  "bigRocks": {
+    "title": "Big rocks",
+    "rows": [
+      { "label": "Airbnb · the month", "amount": 2000 },
+      { "label": "Flights · one-off", "amount": 185, "note": "one-off" }
+    ]
+  },
+  "total": {
+    "label": "Total",
+    "amount": 3590,
+    "note": "per month + one-off flights"
+  }
+}

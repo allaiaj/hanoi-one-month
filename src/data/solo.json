@@ -1,0 +1,11 @@
+{
+  "intro": "Her own afternoons in the city, priced and bookable.",
+  "items": [
+    { "name": "Áo dài tailoring", "price": "$40–120", "detail": "Hàng Gai silk street", "url": "https://www.google.com/maps/search/Hang+Gai+Silk+Street+Hanoi" },
+    { "name": "Cooking class", "price": "$25–45", "detail": "Half-day, market + meal", "url": "https://www.getyourguide.com/hanoi-l145/hanoi-cooking-classes-tc52/" },
+    { "name": "Egg coffee", "price": "~$1.50", "detail": "Old Quarter institution", "url": "https://www.google.com/maps/search/egg+coffee+Hanoi+Old+Quarter" },
+    { "name": "Temple of Literature", "price": "~70k₫", "detail": "Vietnam's first university", "url": "https://www.google.com/maps/search/Temple+of+Literature+Hanoi" },
+    { "name": "Day-spa", "price": "$25–40", "detail": "Half-day reset", "url": "https://www.google.com/maps/search/day+spa+Hanoi+West+Lake" },
+    { "name": "Lacquerware browse", "price": "Browse", "detail": "Studios + galleries", "url": "https://www.google.com/maps/search/lacquerware+Hanoi" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "intro": "Four weekends, four moods. Prices are per person and confirm at checkout.",
+  "items": [
+    {
+      "n": 1,
+      "title": "Bat Trang & the Old Quarter",
+      "blurb": "Ceramics village in the morning, Old Quarter wandering, water puppets to close.",
+      "price": "~$15",
+      "priceNote": "both, entry-level",
+      "tags": ["Ceramics", "Old Quarter", "Water puppets"],
+      "links": [
+        { "label": "Bat Trang village", "url": "https://www.google.com/maps/search/Bat+Trang+Ceramic+Village+Hanoi" },
+        { "label": "Old Quarter", "url": "https://www.google.com/maps/search/Hanoi+Old+Quarter" },
+        { "label": "Thang Long Water Puppets", "url": "https://www.google.com/maps/search/Thang+Long+Water+Puppet+Theatre+Hanoi" }
+      ],
+      "primary": { "label": "Open in Maps", "url": "https://www.google.com/maps/search/Bat+Trang+Ceramic+Village+Hanoi" }
+    },
+    {
+      "n": 2,
+      "title": "Ninh Bình & Tràng An",
+      "blurb": "Bai Dinh, the Tràng An boat caves and the climb up Mua Cave. A full-day pinned tour.",
+      "price": "~$45–60 pp",
+      "priceNote": "confirms at checkout",
+      "tags": ["Boat caves", "Mua Cave", "Full day"],
+      "links": [],
+      "primary": { "label": "Book on GetYourGuide", "url": "https://www.getyourguide.com/hanoi-l205/from-hanoi-bai-dinh-trang-an-and-mua-cave-full-day-tour-t184820/" }
+    },
+    {
+      "n": 3,
+      "title": "Lan Ha & Ha Long Bay",
+      "blurb": "Luxury day cruise through the karsts — kayaking, swimming, lunch aboard. Overnight from ~$145 pp if we want it.",
+      "price": "~$50–84 pp",
+      "priceNote": "day cruise · confirms at checkout",
+      "tags": ["Luxury cruise", "Kayak", "Karsts"],
+      "links": [
+        { "label": "Browse all Ha Long cruises", "url": "https://www.getyourguide.com/ha-long-bay-l934/" }
+      ],
+      "primary": { "label": "Book on GetYourGuide", "url": "https://www.getyourguide.com/hanoi-l205/amazing-lan-ha-bay-and-halong-bay-day-tour-t131982/" }
+    },
+    {
+      "n": 4,
+      "title": "West Lake spa — or Sapa",
+      "blurb": "A slow West Lake spa day, or trade up for a Sapa long weekend in the rice terraces.",
+      "price": "~$30 / $120 pp",
+      "priceNote": "spa day / Sapa weekend",
+      "tags": ["Spa day", "Or: Sapa", "Rice terraces"],
+      "links": [
+        { "label": "West Lake spa", "url": "https://www.google.com/maps/search/spa+West+Lake+Tay+Ho+Hanoi" },
+        { "label": "Sapa tours (search)", "url": "https://www.getyourguide.com/sapa-l2540/" }
+      ],
+      "primary": { "label": "West Lake spa", "url": "https://www.google.com/maps/search/spa+West+Lake+Tay+Ho+Hanoi" }
+    }
+  ]
+}

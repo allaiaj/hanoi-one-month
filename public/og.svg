@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="g1" cx="82%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#3C7D6B" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3C7D6B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="6%" cy="100%" r="55%">
+      <stop offset="0%" stop-color="#BB933A" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#BB933A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0E2A24"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <!-- eyebrow -->
+  <text x="90" y="150" font-family="'IBM Plex Mono', monospace" font-size="26" letter-spacing="6" fill="#D8B968">25 JUN – 25 JUL 2026  ·  2 PEOPLE</text>
+
+  <!-- title -->
+  <text x="84" y="370" font-family="Georgia, 'Times New Roman', serif" font-size="240" fill="#F4F0E7" letter-spacing="-6">Hanoi</text>
+
+  <!-- tagline -->
+  <text x="90" y="470" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#F4F0E7" fill-opacity="0.9">One month. He works the weekdays,</text>
+  <text x="90" y="528" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" fill="#D8B968">we take the weekends.</text>
+
+  <!-- ripples mark, bottom-right -->
+  <g fill="none" stroke-width="5" stroke-linecap="round" transform="translate(1000,520)">
+    <path d="M0 0 q24 -20 48 0 t48 0" stroke="#3C7D6B"/>
+    <path d="M0 26 q24 -20 48 0 t48 0" stroke="#BB933A"/>
+  </g>
+</svg>

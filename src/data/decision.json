@@ -1,0 +1,19 @@
+{
+  "intro": "Two weeks are firm. Around day 10 we make one call.",
+  "options": [
+    {
+      "title": "Extend in Hanoi",
+      "tag": "Stay put",
+      "tagStyle": "jade",
+      "body": "Keep the apartment two more weeks. The onsen, the studios, the rhythm are already working — no re-packing, no re-learning a city. Long-stay rate holds under the €2,000 ceiling.",
+      "for": ["Routine is settled", "Work setup is dialled in", "Cheaper than moving"]
+    },
+    {
+      "title": "Fly to Ho Chi Minh City",
+      "tag": "New city",
+      "tagStyle": "gold",
+      "body": "Trade the lake calm for southern energy — denser, hotter, a different food map. Good if two weeks of Ecopark is enough and we want contrast before flying home.",
+      "for": ["A second city in one trip", "Warmer, busier, faster", "Different scene to close on"]
+    }
+  ]
+}

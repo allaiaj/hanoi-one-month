@@ -1,0 +1,172 @@
+---
+import trip from "../data/trip.json";
+---
+
+<header class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__glow hero__glow--1"></span>
+    <span class="hero__glow hero__glow--2"></span>
+  </div>
+
+  <div class="hero__inner container">
+    <p class="eyebrow hero__eyebrow" data-reveal>{trip.dates.monthLabel} · 2 people</p>
+    <h1 class="hero__title" data-reveal data-delay="1">{trip.title}</h1>
+    <p class="hero__tagline" data-reveal data-delay="2">
+      One month. He works the weekdays, <span class="italic">we take the weekends.</span>
+    </p>
+
+    <dl class="hero__facts" data-reveal data-delay="3">
+      {trip.facts.map((f) => (
+        <div class="hero__fact">
+          <dt>{f.label}</dt>
+          <dd class="hero__fact-value">{f.value}</dd>
+          <dd class="hero__fact-note mono">{f.note}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <a class="hero__scroll no-print" href="#flights" aria-label="Scroll to flights">
+    <span class="mono">scroll</span>
+    <span class="hero__scroll-line"></span>
+  </a>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--ink);
+    color: var(--paper);
+    min-height: clamp(620px, 96vh, 1000px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(5rem, 12vh, 9rem) clamp(3rem, 8vh, 6rem);
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+  }
+  .hero__glow--1 {
+    width: 46vw;
+    height: 46vw;
+    top: -14vw;
+    right: -8vw;
+    background: radial-gradient(circle, var(--jade) 0%, transparent 70%);
+  }
+  .hero__glow--2 {
+    width: 38vw;
+    height: 38vw;
+    bottom: -16vw;
+    left: -10vw;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .hero__eyebrow {
+    color: var(--gold-soft);
+  }
+  .hero__title {
+    font-size: var(--step-hero);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--paper);
+    margin: 0;
+  }
+  .hero__tagline {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    max-width: 24ch;
+    color: rgba(244, 240, 231, 0.9);
+  }
+  .hero__tagline .italic { color: var(--gold-soft); }
+
+  .hero__facts {
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(244, 240, 231, 0.16);
+    border: 1px solid rgba(244, 240, 231, 0.16);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .hero__fact {
+    background: var(--ink);
+    padding: 1.4rem 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .hero__fact dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .hero__fact-value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.15;
+    color: var(--paper);
+  }
+  .hero__fact-note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgba(244, 240, 231, 0.6);
+    line-height: 1.4;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 1.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: rgba(244, 240, 231, 0.6);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .hero__scroll-line {
+    width: 1px;
+    height: 2.4rem;
+    background: linear-gradient(rgba(244, 240, 231, 0.6), transparent);
+    animation: scrolldrop 2s var(--ease) infinite;
+  }
+  @keyframes scrolldrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    40% { transform: scaleY(1); transform-origin: top; }
+    60% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @media (max-width: 860px) {
+    .hero__facts { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .hero__facts { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import flights from "../data/flights.json";
+---
+
+<section class="section" id="flights">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">01 · Getting there</p>
+      <h2>One hop north.</h2>
+      <p class="lede">A single nonstop out of Bali. Land in Hanoi the same night, transfer straight to the lake.</p>
+    </div>
+
+    <article class="flight card" data-reveal data-delay="1">
+      <div class="flight__route">
+        <div class="flight__port">
+          <span class="flight__time mono">{flights.from.time}</span>
+          <span class="flight__code">{flights.from.code}</span>
+          <span class="flight__city">{flights.from.city}</span>
+        </div>
+
+        <div class="flight__mid" aria-hidden="true">
+          <span class="flight__plane">✈</span>
+          <span class="flight__dur mono">{flights.duration}</span>
+          <span class="flight__type mono">{flights.type}</span>
+        </div>
+
+        <div class="flight__port flight__port--end">
+          <span class="flight__time mono">{flights.to.time}</span>
+          <span class="flight__code">{flights.to.code}</span>
+          <span class="flight__city">{flights.to.city}</span>
+        </div>
+      </div>
+
+      <div class="flight__meta">
+        <div>
+          <span class="flight__meta-label mono">Airline</span>
+          <span class="flight__meta-value">{flights.airline}</span>
+        </div>
+        <div>
+          <span class="flight__meta-label mono">Fare</span>
+          <span class="flight__meta-value mono">{flights.fare.perPerson}</span>
+          <span class="flight__meta-sub mono">{flights.fare.twoOneWay}</span>
+        </div>
+        <div>
+          <span class="flight__meta-label mono">On arrival</span>
+          <span class="flight__meta-value">{flights.transferNote}</span>
+          <span class="flight__meta-sub mono">{flights.timeNote}</span>
+        </div>
+      </div>
+
+      <div class="flight__cta">
+        <a class="btn btn--ghost" href={flights.links.compare} target="_blank" rel="noopener">
+          Compare on Google Flights <span class="arrow">→</span>
+        </a>
+        <a class="btn btn--gold" href={flights.links.book} target="_blank" rel="noopener">
+          Book VietJet <span class="arrow">→</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .flight {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+  .flight__route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(1rem, 4vw, 3rem);
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .flight__port {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .flight__port--end { text-align: right; align-items: flex-end; }
+  .flight__time {
+    font-size: var(--step-1);
+    color: var(--muted);
+  }
+  .flight__code {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .flight__city {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .flight__mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--jade);
+  }
+  .flight__plane { font-size: 1.4rem; }
+  .flight__dur { font-size: 0.85rem; color: var(--text); }
+  .flight__type {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .flight__meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+  .flight__meta > div { display: flex; flex-direction: column; gap: 0.3rem; }
+  .flight__meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--jade-deep);
+  }
+  .flight__meta-value { font-weight: 500; line-height: 1.35; }
+  .flight__meta-sub { font-size: 0.78rem; color: var(--muted); }
+  .flight__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 720px) {
+    .flight__meta { grid-template-columns: 1fr; gap: 1.1rem; }
+    .flight__code { font-size: var(--step-3); }
+  }
+</style>

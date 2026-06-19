@@ -1,0 +1,25 @@
+{
+  "intro": "Her solo weekdays, sorted. Local studios for the daily rhythm; Tay Ho batched into one trip a week.",
+  "groups": [
+    {
+      "title": "Local · Ocean Park",
+      "note": "Daily — all within 10 minutes of home.",
+      "studios": [
+        { "name": "PBS Pilates", "price": "~250–400k₫", "url": "https://pbspilates.com" },
+        { "name": "FourT Pilates", "price": "~300–500k₫", "url": "https://fourt.vn" },
+        { "name": "BY Pilates", "price": "~300k₫+", "url": "https://bypilates.vn" },
+        { "name": "Mori Onsen Ecopark", "price": "~250k₫/soak · free with apartment", "url": "https://www.google.com/maps/search/Mori+Onsen+Ecopark+Hanoi" }
+      ]
+    },
+    {
+      "title": "Tay Ho · West Lake",
+      "note": "Batched — one trip a week, ~35 min out.",
+      "studios": [
+        { "name": "NoMad Om Factory", "price": "from 200k₫", "url": "https://nomadomfactory.com.vn" },
+        { "name": "Om Factory — aerial / Lyra", "price": "~1.2–2m₫ packs", "url": "https://omfactory.vn" },
+        { "name": "Sky-Lab Aerial", "price": "Class packs", "url": "https://aerial.sky-lab.art" },
+        { "name": "Zenith Yoga", "price": "~150–200k₫", "url": "https://zenithhanoi.com" }
+      ]
+    }
+  ]
+}

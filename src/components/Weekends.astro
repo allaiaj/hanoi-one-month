@@ -1,0 +1,149 @@
+---
+import weekends from "../data/weekends.json";
+---
+
+<section class="section" id="weekends">
+  <div class="container container-wide">
+    <div class="weekends__head" data-reveal>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">08 · The weekends</p>
+        <h2>Four trips, <span class="italic">ours.</span></h2>
+        <p class="lede">{weekends.intro}</p>
+      </div>
+      <span class="weekends__counter pill" data-book-count="weekend-" data-book-noun="booked">0 / 4 booked</span>
+    </div>
+
+    <div class="weekends__grid">
+      {weekends.items.map((w, i) => (
+        <article class="weekend card" data-reveal data-delay={(i % 2) + 1} data-book={`weekend-${w.n}`}>
+          <header class="weekend__top">
+            <span class="weekend__n mono">{String(w.n).padStart(2, "0")}</span>
+            <label class="weekend__check no-print">
+              <input type="checkbox" aria-label={`Mark ${w.title} as booked`} />
+              <span class="weekend__check-box" aria-hidden="true">✓</span>
+              <span class="weekend__check-label mono">Booked</span>
+            </label>
+          </header>
+
+          <h3 class="weekend__title">{w.title}</h3>
+          <p class="weekend__blurb">{w.blurb}</p>
+
+          <ul class="weekend__tags">
+            {w.tags.map((t) => <li class="pill">{t}</li>)}
+          </ul>
+
+          <div class="weekend__price-row">
+            <span class="weekend__price mono">{w.price}</span>
+            <span class="weekend__price-note mono">{w.priceNote}</span>
+          </div>
+
+          <div class="weekend__links">
+            <a class="btn btn--gold" href={w.primary.url} target="_blank" rel="noopener">
+              {w.primary.label} <span class="arrow">→</span>
+            </a>
+            {w.links.map((l) => (
+              <a class="link-out weekend__sublink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .weekends__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    flex-wrap: wrap;
+  }
+  .weekends__counter { background: var(--ink); color: var(--paper); border-color: transparent; }
+  .weekends__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .weekend {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .weekend.is-booked {
+    border-color: var(--jade);
+    background: color-mix(in srgb, var(--jade) 6%, #fff);
+  }
+  .weekend__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .weekend__n {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    color: var(--gold);
+    line-height: 1;
+  }
+  .weekend__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .weekend__check input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .weekend__check-box {
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.5rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    color: transparent;
+    transition: all 0.25s var(--ease);
+  }
+  .weekend__check input:checked + .weekend__check-box {
+    background: var(--jade);
+    border-color: var(--jade);
+    color: #fff;
+  }
+  .weekend__check input:focus-visible + .weekend__check-box {
+    outline: 2.5px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .weekend__check-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .weekend__title { font-size: var(--step-2); }
+  .weekend__blurb { color: var(--muted); line-height: 1.6; }
+  .weekend__tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .weekend__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+  .weekend__price { font-size: var(--step-1); color: var(--ink); }
+  .weekend__price-note { font-size: 0.76rem; color: var(--muted); }
+  .weekend__links {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .weekend__sublink { font-size: 0.84rem; }
+
+  @media (max-width: 860px) {
+    .weekends__grid { grid-template-columns: 1fr; }
+  }
+</style>

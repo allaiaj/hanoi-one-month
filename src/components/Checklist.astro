@@ -1,0 +1,116 @@
+---
+import logistics from "../data/logistics.json";
+---
+
+<section class="section section--sand" id="checklist">
+  <div class="container">
+    <div class="check__head" data-reveal>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">13 · Pre-flight</p>
+        <h2>Before we <span class="italic">go.</span></h2>
+        <p class="lede">{logistics.intro}</p>
+      </div>
+      <span class="check__counter pill" data-book-count="task-" data-book-noun="done">0 / 6 done</span>
+    </div>
+
+    <ul class="check__list">
+      {logistics.items.map((it, i) => (
+        <li class={`check__row ${it.first ? "check__row--first" : ""}`} data-reveal data-delay={Math.min((i % 4) + 1, 4)} data-book={`task-${it.id}`}>
+          <label class="check__toggle no-print">
+            <input type="checkbox" aria-label={`Mark "${it.task}" done`} />
+            <span class="check__box" aria-hidden="true">✓</span>
+          </label>
+          <div class="check__main">
+            <div class="check__title-row">
+              <h3 class="check__title">{it.task}</h3>
+              {it.first && <span class="check__flag mono">Do first</span>}
+            </div>
+            <p class="check__detail">{it.detail}</p>
+          </div>
+          {it.url && (
+            <a class="check__link mono" href={it.url} target={it.url.startsWith("#") ? "_self" : "_blank"} rel="noopener">
+              Open ↗
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .check__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2.5rem, 4vw, 4rem);
+  }
+  .check__counter { background: var(--ink); color: var(--paper); border-color: transparent; }
+  .check__list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .check__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .check__row.is-booked { border-color: var(--jade); background: color-mix(in srgb, var(--jade) 6%, #fff); }
+  .check__row.is-booked .check__title { text-decoration: line-through; color: var(--muted); }
+  .check__row--first { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-soft) inset; }
+
+  .check__toggle { cursor: pointer; padding-top: 0.15rem; }
+  .check__toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .check__box {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.5rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    color: transparent;
+    transition: all 0.25s var(--ease);
+  }
+  .check__toggle input:checked + .check__box {
+    background: var(--jade);
+    border-color: var(--jade);
+    color: #fff;
+  }
+  .check__toggle input:focus-visible + .check__box {
+    outline: 2.5px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .check__main { display: flex; flex-direction: column; gap: 0.35rem; }
+  .check__title-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .check__title { font-size: var(--step-1); }
+  .check__flag {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25em 0.6em;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+  .check__detail { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+  .check__link {
+    font-size: 0.78rem;
+    color: var(--jade-deep);
+    text-decoration: none;
+    white-space: nowrap;
+    padding-top: 0.3rem;
+  }
+  .check__link:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .check__row { grid-template-columns: auto 1fr; gap: 0.9rem 1rem; padding: 1rem 1.1rem; }
+    .check__link { grid-column: 2; justify-self: start; }
+  }
+</style>

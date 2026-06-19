@@ -1,0 +1,18 @@
+{
+  "route": "DPS → HAN",
+  "from": { "code": "DPS", "city": "Bali (Denpasar)", "time": "17:25" },
+  "to": { "code": "HAN", "city": "Hanoi", "time": "21:35" },
+  "airline": "VietJet Air",
+  "type": "Nonstop",
+  "duration": "~5h 10m",
+  "timeNote": "Hanoi is 1 hour behind Bali",
+  "transferNote": "~1 hr private transfer to Ecopark on arrival",
+  "fare": {
+    "perPerson": "€70–110 pp",
+    "twoOneWay": "~€185 for two, one-way"
+  },
+  "links": {
+    "compare": "https://www.google.com/travel/flights?q=flights%20from%20DPS%20to%20HAN%20on%202026-06-25",
+    "book": "https://www.vietjetair.com/en"
+  }
+}

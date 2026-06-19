@@ -1,0 +1,65 @@
+---
+import wellness from "../data/wellness.json";
+---
+
+<section class="section" id="wellness">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">06 · Her weekdays</p>
+      <h2>Pilates, onsen, <span class="italic">repeat.</span></h2>
+      <p class="lede">{wellness.intro}</p>
+    </div>
+
+    <div class="wellness__grid">
+      {wellness.groups.map((g, i) => (
+        <article class="wellness card" data-reveal data-delay={i + 1}>
+          <div class="wellness__head">
+            <h3>{g.title}</h3>
+            <p class="wellness__note mono">{g.note}</p>
+          </div>
+          <ul class="wellness__list">
+            {g.studios.map((s) => (
+              <li class="wellness__row">
+                <a class="link-out" href={s.url} target="_blank" rel="noopener">{s.name} <span aria-hidden="true">↗</span></a>
+                <span class="wellness__price mono">{s.price}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wellness__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .wellness { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .wellness__head { margin-bottom: 1.5rem; }
+  .wellness__head h3 { font-size: var(--step-2); }
+  .wellness__note { margin-top: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+  .wellness__list { display: flex; flex-direction: column; }
+  .wellness__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .wellness__row .link-out { font-size: var(--step-0); }
+  .wellness__row [aria-hidden] { font-size: 0.8em; opacity: 0.6; }
+  .wellness__price {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .wellness__grid { grid-template-columns: 1fr; }
+  }
+</style>

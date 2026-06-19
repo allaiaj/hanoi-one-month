@@ -1,0 +1,80 @@
+{
+  "intro": "Four apartments on Swan Lake, all in the Ecopark Landmark towers. Every one has a private in-room hot-spring tub + sauna, a 1000 Mbps workspace, full kitchen, free gym, and an AEON supermarket in the building. Tap any card for the live price.",
+  "sharedFeatures": [
+    "Private in-room hot-spring tub + sauna",
+    "Workspace · 1000 Mbps fibre",
+    "Full kitchen",
+    "Free gym + AEON in building"
+  ],
+  "ceilingNote": "Long stays (28+ nights) bundle utilities + weekly cleaning + onsen tickets, under the €2,000 ceiling.",
+  "recommendation": {
+    "lean": "Family Suite — 2BR, one room becomes office/yoga.",
+    "safest": "Onsen Sunset Suite."
+  },
+  "items": [
+    {
+      "name": "Family Suite",
+      "tower": "Landmark 1",
+      "badge": "Allaia's pick",
+      "badgeStyle": "gold",
+      "beds": "2-bed / 2-bath",
+      "size": "94m²",
+      "floor": "24F",
+      "sleeps": "Sleeps 4",
+      "style": "Japandi",
+      "rating": "★5.0 Guest favourite",
+      "host": "Host Thu",
+      "features": ["2-bed / 2-bath", "94m² · 24F", "Sleeps 4", "Japandi"],
+      "url": "https://www.airbnb.co.uk/rooms/1646110643128851704?unique_share_id=6b23598e-089b-4403-be59-1178f33a7e06&viralityEntryPoint=1&s=76",
+      "photo": "https://a0.muscache.com/im/pictures/hosting/Hosting-1646110643128851704/original/fb1efc17-c3d0-4979-a4de-a9a31542d03c.jpeg"
+    },
+    {
+      "name": "Onsen Sunset Suite",
+      "tower": "Landmark 1",
+      "badge": "Most reviewed",
+      "badgeStyle": "jade",
+      "beds": "3-bed / 2-bath",
+      "size": "95m²",
+      "floor": "23F",
+      "sleeps": "Sleeps 7",
+      "style": "Superhost",
+      "rating": "★4.94 Superhost",
+      "host": "Host Mai Kenny",
+      "features": ["3-bed / 2-bath", "95m² · 23F", "Sleeps 7", "★4.94 Superhost"],
+      "url": "https://www.airbnb.co.uk/rooms/1502170772401024794?unique_share_id=53c861ea-5dd0-49b3-ba53-1e1c013f03a4&viralityEntryPoint=1&s=76",
+      "photo": "https://a0.muscache.com/im/pictures/hosting/Hosting-1377765609924973646/original/d7bd0109-dcfb-442c-bb11-87cf90906851.jpeg"
+    },
+    {
+      "name": "Pin Home",
+      "tower": "Landmark 2",
+      "badge": "Best for work",
+      "badgeStyle": "jade",
+      "beds": "3-bed / 2-bath",
+      "size": "93m²",
+      "floor": "12A",
+      "sleeps": "Sleeps 6",
+      "style": "King + 2 queen",
+      "rating": "New listing",
+      "host": "Host Thu",
+      "features": ["3-bed / 2-bath", "93m² · 12A", "King + 2 queen · Sleeps 6", "New"],
+      "url": "https://www.airbnb.co.uk/rooms/1704403377443402615?unique_share_id=958acf61-44bd-41fc-8301-3b60e22d6ca8&viralityEntryPoint=1&s=76",
+      "photo": "https://a0.muscache.com/im/pictures/hosting/Hosting-1704403377443402615/original/c8370cec-5f5f-4321-8195-00fd16166faa.jpeg"
+    },
+    {
+      "name": "Modern House",
+      "tower": "Landmark 1",
+      "badge": "★4.94 Superhost",
+      "badgeStyle": "jade",
+      "beds": "3-bed / 2-bath",
+      "size": "86m²",
+      "floor": "25F",
+      "sleeps": "Sleeps 6",
+      "style": "Guest favourite",
+      "rating": "★4.94 Guest favourite",
+      "host": "Host Van",
+      "features": ["3-bed / 2-bath", "86m² · 25F", "Sleeps 6", "★4.94 Guest favourite"],
+      "url": "https://www.airbnb.co.uk/rooms/1609518726329418275?unique_share_id=20a8f0d4-dc8c-43c2-915b-83aef4020237&viralityEntryPoint=1&s=76",
+      "photo": "https://a0.muscache.com/im/pictures/hosting/Hosting-1609518726329418275/original/2761b9d4-0b4f-4a12-a8b8-5d50f830ff60.png"
+    }
+  ]
+}

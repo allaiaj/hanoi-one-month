@@ -1,0 +1,79 @@
+---
+import orientation from "../data/orientation.json";
+---
+
+<section class="section" id="orientation">
+  <div class="container">
+    <div class="orient">
+      <div class="orient__head" data-reveal>
+        <p class="eyebrow">04 · Minutes from home</p>
+        <h2>Everything is <span class="italic">close.</span></h2>
+        <p class="lede">{orientation.intro}</p>
+        <p class="orient__home mono">◍ {orientation.home}</p>
+      </div>
+
+      <ul class="orient__list">
+        {orientation.places.map((p, i) => (
+          <li class="orient__row" data-reveal data-delay={Math.min((i % 4) + 1, 4)}>
+            <span class="orient__min mono">{p.minutes}<small>min</small></span>
+            <span class="orient__place">{p.place}</span>
+            <span class="orient__detail mono">{p.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .orient {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .orient__head { position: sticky; top: 6rem; }
+  .orient__home {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .orient__list { display: flex; flex-direction: column; }
+  .orient__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .orient__row:first-child { border-top: 1px solid var(--line); }
+  .orient__min {
+    font-size: var(--step-1);
+    color: var(--jade-deep);
+    min-width: 3.2ch;
+  }
+  .orient__min small {
+    font-size: 0.6em;
+    color: var(--muted);
+    margin-left: 0.2em;
+  }
+  .orient__place {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--ink);
+  }
+  .orient__detail {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  @media (max-width: 860px) {
+    .orient { grid-template-columns: 1fr; }
+    .orient__head { position: static; }
+    .orient__row { grid-template-columns: auto 1fr; gap: 1rem; }
+    .orient__detail { grid-column: 2; text-align: left; }
+  }
+</style>

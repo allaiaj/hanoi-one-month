@@ -1,0 +1,72 @@
+---
+import food from "../data/food.json";
+---
+
+<section class="section section--sand" id="food">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">07 · Food &amp; home</p>
+      <h2>Steak in, <span class="italic">food delivered.</span></h2>
+      <p class="lede">{food.intro}</p>
+    </div>
+
+    <div class="food__grid">
+      {food.groups.map((g, i) => (
+        <article class="food card" data-reveal data-delay={i + 1}>
+          <h3 class="food__title">{g.title}</h3>
+          <ul class="food__list">
+            {g.items.map((it) => (
+              <li class="food__row">
+                <div class="food__main">
+                  <a class="link-out" href={it.url} target="_blank" rel="noopener">{it.name} <span aria-hidden="true">↗</span></a>
+                  {it.detail && <span class="food__detail mono">{it.detail}</span>}
+                </div>
+                {it.price && <span class="food__price mono">{it.price}</span>}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="food__footnote mono" data-reveal>{food.footnote}</p>
+  </div>
+</section>
+
+<style>
+  .food__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .food { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .food__title { font-size: var(--step-2); margin-bottom: 1.25rem; }
+  .food__list { display: flex; flex-direction: column; }
+  .food__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .food__main { display: flex; flex-direction: column; gap: 0.25rem; }
+  .food__main .link-out { font-size: var(--step-0); }
+  .food__main [aria-hidden] { font-size: 0.8em; opacity: 0.6; }
+  .food__detail { font-size: 0.78rem; color: var(--muted); }
+  .food__price {
+    font-size: 0.8rem;
+    color: var(--jade-deep);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .food__footnote {
+    margin-top: 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .food__grid { grid-template-columns: 1fr; }
+  }
+</style>

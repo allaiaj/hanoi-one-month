@@ -1,0 +1,54 @@
+---
+import solo from "../data/solo.json";
+---
+
+<section class="section" id="solo">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">10 · Solo experiences</p>
+      <h2>Her own <span class="italic">afternoons.</span></h2>
+      <p class="lede">{solo.intro}</p>
+    </div>
+
+    <ul class="solo__list">
+      {solo.items.map((it, i) => (
+        <li class="solo__row" data-reveal data-delay={Math.min((i % 4) + 1, 4)}>
+          <a class="solo__name link-out" href={it.url} target="_blank" rel="noopener">{it.name} <span aria-hidden="true">↗</span></a>
+          <span class="solo__detail mono">{it.detail}</span>
+          <span class="solo__price mono">{it.price}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .solo__list { display: flex; flex-direction: column; }
+  .solo__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .solo__row:first-child { border-top: 1px solid var(--line); }
+  .solo__name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .solo__name [aria-hidden] { font-size: 0.7em; opacity: 0.6; }
+  .solo__detail { font-size: 0.84rem; color: var(--muted); }
+  .solo__price {
+    font-size: var(--step-0);
+    color: var(--jade-deep);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .solo__row { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; }
+    .solo__detail { grid-column: 1 / 2; grid-row: 2; }
+    .solo__price { grid-row: 1; }
+  }
+</style>

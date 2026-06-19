@@ -1,0 +1,21 @@
+{
+  "intro": "Malls for the everyday, the Old Quarter for the things worth carrying home.",
+  "groups": [
+    {
+      "title": "Malls",
+      "items": [
+        { "name": "Vincom Mega Mall Ocean Park", "detail": "Closest — 10 min", "url": "https://www.google.com/maps/search/Vincom+Mega+Mall+Ocean+Park+Hanoi" },
+        { "name": "Aeon Mall Long Bien", "detail": "Big-box + Japanese brands", "url": "https://www.google.com/maps/search/Aeon+Mall+Long+Bien+Hanoi" },
+        { "name": "Lotte Mall West Lake", "detail": "Premium + aquarium", "url": "https://www.google.com/maps/search/Lotte+Mall+West+Lake+Hanoi" },
+        { "name": "Trang Tien Plaza", "detail": "Luxury, central", "url": "https://www.google.com/maps/search/Trang+Tien+Plaza+Hanoi" }
+      ]
+    },
+    {
+      "title": "Silk & markets",
+      "items": [
+        { "name": "Hàng Gai \"Silk Street\"", "detail": "Áo dài tailoring", "url": "https://www.google.com/maps/search/Hang+Gai+Silk+Street+Hanoi" },
+        { "name": "Đồng Xuân Market", "detail": "Wholesale everything", "url": "https://www.google.com/maps/search/Dong+Xuan+Market+Hanoi" }
+      ]
+    }
+  ]
+}

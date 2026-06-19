@@ -1,0 +1,67 @@
+---
+import decision from "../data/decision.json";
+---
+
+<section class="section" id="decision">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">12 · The fork</p>
+      <h2>Extend — <span class="italic">or fly south?</span></h2>
+      <p class="lede">{decision.intro}</p>
+    </div>
+
+    <div class="decision__grid">
+      {decision.options.map((o, i) => (
+        <article class={`decision card decision--${o.tagStyle}`} data-reveal data-delay={i + 1}>
+          <span class={`pill pill--${o.tagStyle}`}>{o.tag}</span>
+          <h3 class="decision__title">{o.title}</h3>
+          <p class="decision__body">{o.body}</p>
+          <ul class="decision__for">
+            {o.for.map((f) => <li>{f}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .decision__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .decision {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .decision__title { font-size: var(--step-3); }
+  .decision__body { color: var(--muted); line-height: 1.65; }
+  .decision__for {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  .decision__for li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .decision__for li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 860px) {
+    .decision__grid { grid-template-columns: 1fr; }
+  }
+</style>

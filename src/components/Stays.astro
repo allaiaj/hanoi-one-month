@@ -1,0 +1,174 @@
+---
+import stays from "../data/stays.json";
+import { withTripDates } from "../lib/airbnb.js";
+---
+
+<section class="section section--sand" id="stays">
+  <div class="container container-wide">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">03 · Where we stay</p>
+      <h2>Four doors on <span class="italic">Swan Lake.</span></h2>
+      <p class="lede">{stays.intro}</p>
+    </div>
+
+    <div class="stays__shared" data-reveal data-delay="1">
+      {stays.sharedFeatures.map((f) => <span class="pill">{f}</span>)}
+    </div>
+
+    <div class="stays__grid">
+      {stays.items.map((s, i) => (
+        <article class="stay card" data-reveal data-delay={(i % 2) + 1}>
+          <a
+            class="stay__media"
+            href={withTripDates(s.url)}
+            target="_blank"
+            rel="noopener"
+            aria-label={`View ${s.name} on Airbnb`}
+          >
+            <img
+              src={s.photo}
+              alt={`${s.name}, ${s.beds}, ${s.size} on floor ${s.floor} in ${s.tower}, Ecopark`}
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="640"
+            />
+            <span class={`stay__badge pill pill--${s.badgeStyle}`}>{s.badge}</span>
+            <span class="stay__price mono">tap for live price →</span>
+          </a>
+
+          <div class="stay__body">
+            <div class="stay__head">
+              <h3>{s.name}</h3>
+              <span class="stay__tower mono">{s.tower}</span>
+            </div>
+            <p class="stay__rating mono">{s.rating} · {s.host}</p>
+            <ul class="stay__features">
+              {s.features.map((f) => <li>{f}</li>)}
+            </ul>
+            <a class="btn stay__cta" href={withTripDates(s.url)} target="_blank" rel="noopener">
+              View on Airbnb <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="stays__note" data-reveal>
+      <p>
+        <strong>Lean:</strong> {stays.recommendation.lean}<br />
+        <strong>Safest:</strong> {stays.recommendation.safest}
+      </p>
+      <p class="mono stays__ceiling">{stays.ceilingNote}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .stays__shared {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .stays__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .stay { overflow: hidden; display: flex; flex-direction: column; }
+  .stay__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+  }
+  .stay__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .stay:hover .stay__media img { transform: scale(1.04); }
+  .stay__badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+  }
+  .stay__price {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.72rem;
+    padding: 0.4em 0.7em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 78%, transparent);
+    color: var(--paper);
+    backdrop-filter: blur(6px);
+  }
+  .stay__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+  }
+  .stay__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .stay__head h3 { font-size: var(--step-2); }
+  .stay__tower {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .stay__rating {
+    font-size: 0.82rem;
+    color: var(--jade-deep);
+  }
+  .stay__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .stay__features li {
+    position: relative;
+    padding-left: 0.9rem;
+  }
+  .stay__features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .stay__cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .stays__note {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .stays__note p { line-height: 1.7; }
+  .stays__ceiling { font-size: 0.84rem; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .stays__grid { grid-template-columns: 1fr; }
+    .stays__note { grid-template-columns: 1fr; }
+  }
+</style>

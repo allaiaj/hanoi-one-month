@@ -1,0 +1,11 @@
+{
+  "intro": "Pre-flight checklist. The e-visa is the long pole — do it first.",
+  "items": [
+    { "id": "evisa", "task": "Allaia's e-visa", "detail": "90-day multiple-entry, evisa.gov.vn (~$50, 3–7 days). Philippine passport = 21 days visa-free, so the month needs this.", "url": "https://evisa.gov.vn", "first": true },
+    { "id": "passport", "task": "Konstantin's passport check", "detail": "German passport = 45 days visa-free, covers the month. Just confirm 6+ months validity.", "url": "" },
+    { "id": "flight", "task": "Book the flight", "detail": "VietJet DPS → HAN, Thu 25 Jun, ~€185 for two one-way.", "url": "https://www.vietjetair.com/en" },
+    { "id": "apartment", "task": "Pick & book the apartment", "detail": "Choose from the four on Swan Lake and lock the long-stay rate.", "url": "#stays" },
+    { "id": "esim", "task": "eSIM + apps", "detail": "Airalo Vietnam eSIM, plus Grab, Xanh SM, GrabFood, ShopeeFood.", "url": "https://www.airalo.com/vietnam-esim" },
+    { "id": "timezone", "task": "Reset the clocks", "detail": "Hanoi is 1 hour behind Bali.", "url": "" }
+  ]
+}

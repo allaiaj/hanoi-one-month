@@ -1,0 +1,17 @@
+{
+  "intro": "The shape of a week. He works it; she fills the days; the weekend is ours.",
+  "legend": [
+    { "key": "work", "label": "Konstantin · work" },
+    { "key": "solo", "label": "Allaia · solo wellness" },
+    { "key": "together", "label": "Together · weekend" }
+  ],
+  "days": [
+    { "day": "Mon", "mode": "work", "him": "Deep work, 1000 Mbps desk", "her": "PBS Pilates + onsen soak" },
+    { "day": "Tue", "mode": "work", "him": "Calls + focus", "her": "FourT Pilates, AEON run" },
+    { "day": "Wed", "mode": "work", "him": "Mid-week push", "her": "Tay Ho day — aerial yoga" },
+    { "day": "Thu", "mode": "work", "him": "Work + gym", "her": "BY Pilates, lake walk" },
+    { "day": "Fri", "mode": "work", "him": "Wrap the week", "her": "Spa + cook prep" },
+    { "day": "Sat", "mode": "together", "him": "On the road", "her": "On the road", "joint": "Weekend trip" },
+    { "day": "Sun", "mode": "together", "him": "Explore", "her": "Explore", "joint": "Weekend trip" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "intro": "Everything we need is minutes from the door. Hanoi proper is a weekend, not a commute.",
+  "home": "Swan Lake, Ecopark",
+  "places": [
+    { "place": "AEON supermarket", "detail": "In the building", "minutes": "0" },
+    { "place": "Mori Onsen Ecopark", "detail": "Hot-spring soak", "minutes": "5" },
+    { "place": "Vincom Mega Mall Ocean Park", "detail": "Mall + cinema", "minutes": "10" },
+    { "place": "Pilates / yoga studios", "detail": "Ocean Park", "minutes": "10" },
+    { "place": "Aeon Mall Long Bien", "detail": "Big-box shopping", "minutes": "20" },
+    { "place": "Hanoi Old Quarter", "detail": "Egg coffee + lanterns", "minutes": "30" },
+    { "place": "Tay Ho / West Lake", "detail": "Aerial yoga + spas", "minutes": "35" }
+  ]
+}
